@@ -1,48 +1,42 @@
-# bc-reactnative — Entregas semanales (Universidad Privada)
+# Semana 01 — App de Tarjetas: Oferta Académica (Universidad Privada)
 
-Repositorio de entrega personal para el bootcamp **[bc-reactnative](https://github.com/ergrato-dev/bc-reactnative)**
-(ergrato-dev). Este repo se usa durante **todo el trimestre**: nunca se crea
-uno nuevo por semana, cada entrega vive en su propia rama.
+Entrega semanal para `bc-reactnative`
+(ver especificación: [bc-reactnative/bootcamp/week-01-core_components_y_flexbox/3-proyecto/README.md](https://github.com/ergrato-dev/bc-reactnative/blob/main/bootcamp/week-01-core_components_y_flexbox/3-proyecto/README.md)).
 
 ## Dominio asignado
 
-**Universidad privada**
+**Universidad privada** — cada tarjeta representa un `Course` (curso de la
+oferta académica), con: nombre, programa académico, docente titular,
+créditos e imagen.
 
-| Entidad | Descripción |
-|---|---|
-| `students` | Estudiantes matriculados |
-| `programs` | Programas académicos (carreras) |
-| `courses` | Cursos / asignaturas |
-| `enrollments` | Matrículas — relación estudiante ↔ curso |
+## Cómo correr el proyecto
 
-Cada semana adapta el ejercicio genérico del material de clase a este
-dominio, usando la(s) entidad(es) que mejor encaje(n) con el tema de esa
-semana.
+```bash
+pnpm install
+pnpm start        # abre Expo Dev Tools — escanea el QR con Expo Go
+pnpm android       # o abre directo en emulador Android
+pnpm ios           # o abre directo en simulador iOS
+```
 
-## Cómo está organizado este repo
-
-- **`main`** — esta explicación general + `.gitignore` base. No contiene
-  código de ninguna semana.
-- **`week-01`, `week-02`, ...** — una rama por semana, **cada una creada
-  desde `main`** (no desde la rama de la semana anterior). Cada rama tiene
-  su propio `README.md` con la especificación adaptada, su propio
-  `.gitignore` y el proyecto completo de esa semana en la raíz de la rama.
-
-| Semana | Tema | Rama |
-|---|---|---|
-| 01 | Core Components y Flexbox — App de tarjetas | [`week-01`](../../tree/week-01) |
-
-## Especificación y rúbrica
-
-La especificación semanal y la rúbrica de evaluación viven en el repo del
-instructor: [ergrato-dev/bc-reactnative](https://github.com/ergrato-dev/bc-reactnative/tree/main/bootcamp).
-
-## Cómo se entrega
-
-Cada semana, antes del plazo (2 días calendario antes de la siguiente
-clase, 11:59pm), se envía un correo a `profeerickgranados@gmail.com`:
+## Estructura
 
 ```
-Asunto: bc-reactnative semana <NN> ficha <ficha>
-Cuerpo: <link a este repo>
+src/
+├── types/index.ts        # interfaz Course
+├── data/mockData.ts       # 5 cursos de ejemplo
+├── components/CourseCard.tsx  # tarjeta reutilizable (imagen, nombre, programa, docente, créditos)
+└── screens/HomeScreen.tsx      # header "Universidad Privada" + lista de tarjetas
+App.tsx
 ```
+
+## Requisitos cubiertos
+
+- Pantalla principal con `ScrollView` y 5 tarjetas (mínimo pedido: 3).
+- Cada tarjeta: imagen, dos textos con estilos distintos (nombre y programa),
+  y una acción `Pressable` con feedback visual (opacidad al presionar) que
+  muestra el detalle del curso.
+- Header con el nombre del dominio ("Universidad Privada").
+- Estilos únicamente con `StyleSheet.create` — sin estilos inline.
+- Sin `position: 'absolute'` y sin librerías de UI externas — solo Flexbox
+  y componentes nativos de React Native.
+- TypeScript con interfaces explícitas para `Course`.
