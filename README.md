@@ -1,48 +1,51 @@
-# bc-reactnative — Entregas semanales (Universidad Privada)
+# Semana 02 — App de Listas con Búsqueda (Universidad Privada)
 
-Repositorio de entrega personal para el bootcamp **[bc-reactnative](https://github.com/ergrato-dev/bc-reactnative)**
-(ergrato-dev). Este repo se usa durante **todo el trimestre**: nunca se crea
-uno nuevo por semana, cada entrega vive en su propia rama.
+Entrega semanal para `bc-reactnative`
+(ver especificación: [bc-reactnative/bootcamp/week-02-listas_inputs_y_estilos/3-proyecto/README.md](https://github.com/ergrato-dev/bc-reactnative/blob/main/bootcamp/week-02-listas_inputs_y_estilos/3-proyecto/README.md)).
 
 ## Dominio asignado
 
-**Universidad privada**
+**Universidad privada** — recurso `Course` (curso académico), con 12
+elementos en `mockData.ts`: `name`, `program`, `creditCost`,
+`availableSeats`, `active`.
 
-| Entidad | Descripción |
-|---|---|
-| `students` | Estudiantes matriculados |
-| `programs` | Programas académicos (carreras) |
-| `courses` | Cursos / asignaturas |
-| `enrollments` | Matrículas — relación estudiante ↔ curso |
+## Cómo correr el proyecto
 
-Cada semana adapta el ejercicio genérico del material de clase a este
-dominio, usando la(s) entidad(es) que mejor encaje(n) con el tema de esa
-semana.
+```bash
+pnpm install
+pnpm start        # abre Expo Dev Tools — escanea el QR con Expo Go
+```
 
-## Cómo está organizado este repo
-
-- **`main`** — esta explicación general + `.gitignore` base. No contiene
-  código de ninguna semana.
-- **`week-01`, `week-02`, ...** — una rama por semana, **cada una creada
-  desde `main`** (no desde la rama de la semana anterior). Cada rama tiene
-  su propio `README.md` con la especificación adaptada, su propio
-  `.gitignore` y el proyecto completo de esa semana en la raíz de la rama.
-
-| Semana | Tema | Rama |
-|---|---|---|
-| 01 | Core Components y Flexbox — App de tarjetas | [`week-01`](../../tree/week-01) |
-
-## Especificación y rúbrica
-
-La especificación semanal y la rúbrica de evaluación viven en el repo del
-instructor: [ergrato-dev/bc-reactnative](https://github.com/ergrato-dev/bc-reactnative/tree/main/bootcamp).
-
-## Cómo se entrega
-
-Cada semana, antes del plazo (2 días calendario antes de la siguiente
-clase, 11:59pm), se envía un correo a `profeerickgranados@gmail.com`:
+## Estructura
 
 ```
-Asunto: bc-reactnative semana <NN> ficha <ficha>
-Cuerpo: <link a este repo>
+src/
+├── types/index.ts        # interfaz Course
+├── data/mockData.ts       # 12 cursos de ejemplo
+├── components/CourseCard.tsx  # tarjeta: nombre, programa, costo/cupos, badge activo/inactivo
+├── screens/HomeScreen.tsx      # FlatList + búsqueda + KeyboardAvoidingView
+└── theme/index.ts               # COLORS, TYPOGRAPHY, SPACING, RADIUS
+App.tsx
 ```
+
+## Requisitos cubiertos
+
+- `FlatList` con los 12 cursos, `keyExtractor` por `course.id` (nunca el índice).
+- Búsqueda en tiempo real con `TextInput`, filtrando por `name`
+  (case-insensitive) con `useMemo`.
+- `renderItem` y el empty state envueltos en `useCallback`.
+- Estado vacío personalizado: `Sin resultados para "<query>"`.
+- `ItemSeparatorComponent` entre tarjetas.
+- `KeyboardAvoidingView` (+ `TouchableWithoutFeedback` para cerrar el
+  teclado al tocar fuera del input).
+- Todos los estilos usan las constantes de `src/theme/index.ts` — sin
+  valores hardcoded.
+- TypeScript estricto, sin `any`.
+
+## Decisiones de diseño
+
+- La tarjeta muestra un badge "Activo"/"Inactivo" además de los 3 campos
+  mínimos pedidos (programa, costo por crédito, cupos disponibles), para
+  reflejar cursos que ya no están vigentes en la oferta.
+- El acento de color (`COLORS.accent`) se ajustó a un azul institucional
+  (`#58a6ff`) en vez del acento genérico del starter.
