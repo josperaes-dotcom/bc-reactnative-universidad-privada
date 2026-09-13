@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Universidad Privada",
+    "slug": "universidad-privada-semana07",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.bootcamp.universidadprivada07"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0f172a"
+      },
+      "package": "com.bootcamp.universidadprivada07"
+    }
+  }
+}
