@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Universidad Privada",
+    "slug": "universidad-privada-semana06",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "backgroundColor": "#111827" } }
+  }
+}
