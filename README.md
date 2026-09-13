@@ -1,48 +1,39 @@
-# bc-reactnative — Entregas semanales (Universidad Privada)
+# Semana 03 - Navegación (Universidad privada)
 
-Repositorio de entrega personal para el bootcamp **[bc-reactnative](https://github.com/ergrato-dev/bc-reactnative)**
-(ergrato-dev). Este repo se usa durante **todo el trimestre**: nunca se crea
-uno nuevo por semana, cada entrega vive en su propia rama.
+Proyecto de la semana 3 de bc-reactnative. Especificación acá:
+[bc-reactnative/bootcamp/week-03-react_navigation/3-proyecto](https://github.com/ergrato-dev/bc-reactnative/blob/main/bootcamp/week-03-react_navigation/3-proyecto/README.md).
 
-## Dominio asignado
+Esta semana era agregar navegación de verdad con React Navigation 7.
+Seguí con el mismo recurso `Course` de las semanas anteriores.
 
-**Universidad privada**
+Cómo quedó la navegación:
 
-| Entidad | Descripción |
-|---|---|
-| `students` | Estudiantes matriculados |
-| `programs` | Programas académicos (carreras) |
-| `courses` | Cursos / asignaturas |
-| `enrollments` | Matrículas — relación estudiante ↔ curso |
+- Tab Navigator abajo con dos pestañas: Cursos y Favoritos
+- Adentro de la pestaña Cursos hay un Stack: la lista (`HomeList`) y el
+  detalle (`HomeDetail`)
+- Al tocar un curso de la lista navega al detalle pasándole todos los
+  datos por params (id, name, program, creditCost, availableSeats,
+  active), todo tipado con `HomeStackParamList`
+- La pestaña Favoritos muestra 3 cursos fijos
 
-Cada semana adapta el ejercicio genérico del material de clase a este
-dominio, usando la(s) entidad(es) que mejor encaje(n) con el tema de esa
-semana.
-
-## Cómo está organizado este repo
-
-- **`main`** — esta explicación general + `.gitignore` base. No contiene
-  código de ninguna semana.
-- **`week-01`, `week-02`, ...** — una rama por semana, **cada una creada
-  desde `main`** (no desde la rama de la semana anterior). Cada rama tiene
-  su propio `README.md` con la especificación adaptada, su propio
-  `.gitignore` y el proyecto completo de esa semana en la raíz de la rama.
-
-| Semana | Tema | Rama |
-|---|---|---|
-| 01 | Core Components y Flexbox — App de tarjetas | [`week-01`](../../tree/week-01) |
-
-## Especificación y rúbrica
-
-La especificación semanal y la rúbrica de evaluación viven en el repo del
-instructor: [ergrato-dev/bc-reactnative](https://github.com/ergrato-dev/bc-reactnative/tree/main/bootcamp).
-
-## Cómo se entrega
-
-Cada semana, antes del plazo (2 días calendario antes de la siguiente
-clase, 11:59pm), se envía un correo a `profeerickgranados@gmail.com`:
+## Cómo correrlo
 
 ```
-Asunto: bc-reactnative semana <NN> ficha <ficha>
-Cuerpo: <link a este repo>
+pnpm install
+pnpm start
 ```
+
+## Qué tiene
+
+- Tab con íconos de Ionicons (home / heart, cambian según el tab activo)
+- `tabBarActiveTintColor` en `#61DAFB` como pedía la spec
+- Stack anidado dentro del tab de Cursos, con `goBack` automático del
+  header
+- Título del header del detalle toma el nombre del curso
+  (`route.params.name`)
+- Todo tipado, sin usar `any` en ningún lado
+
+Nota: el starter traía referencias a expo-router en el package.json y
+app.json que no se usan en este proyecto (la navegación es con
+NavigationContainer normal, no con rutas basadas en archivos), así que
+las quité para que no genere confusión.
