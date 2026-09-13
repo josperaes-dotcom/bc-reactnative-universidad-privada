@@ -1,42 +1,28 @@
-# Semana 01 — App de Tarjetas: Oferta Académica (Universidad Privada)
+# Semana 01 - App de tarjetas (Universidad privada)
 
-Entrega semanal para `bc-reactnative`
-(ver especificación: [bc-reactnative/bootcamp/week-01-core_components_y_flexbox/3-proyecto/README.md](https://github.com/ergrato-dev/bc-reactnative/blob/main/bootcamp/week-01-core_components_y_flexbox/3-proyecto/README.md)).
+Proyecto de la semana 1 de bc-reactnative. Especificación original acá:
+[bc-reactnative/bootcamp/week-01-core_components_y_flexbox/3-proyecto](https://github.com/ergrato-dev/bc-reactnative/blob/main/bootcamp/week-01-core_components_y_flexbox/3-proyecto/README.md).
 
-## Dominio asignado
+Es una sola pantalla con tarjetas de cursos de mi dominio (Universidad
+privada). Cada tarjeta muestra el nombre del curso, el programa al que
+pertenece, el docente y los créditos.
 
-**Universidad privada** — cada tarjeta representa un `Course` (curso de la
-oferta académica), con: nombre, programa académico, docente titular,
-créditos e imagen.
+## Cómo correrlo
 
-## Cómo correr el proyecto
-
-```bash
+```
 pnpm install
-pnpm start        # abre Expo Dev Tools — escanea el QR con Expo Go
-pnpm android       # o abre directo en emulador Android
-pnpm ios           # o abre directo en simulador iOS
+pnpm start
 ```
 
-## Estructura
+Y ahí sale el QR para abrirlo con Expo Go.
 
-```
-src/
-├── types/index.ts        # interfaz Course
-├── data/mockData.ts       # 5 cursos de ejemplo
-├── components/CourseCard.tsx  # tarjeta reutilizable (imagen, nombre, programa, docente, créditos)
-└── screens/HomeScreen.tsx      # header "Universidad Privada" + lista de tarjetas
-App.tsx
-```
+## Qué tiene
 
-## Requisitos cubiertos
-
-- Pantalla principal con `ScrollView` y 5 tarjetas (mínimo pedido: 3).
-- Cada tarjeta: imagen, dos textos con estilos distintos (nombre y programa),
-  y una acción `Pressable` con feedback visual (opacidad al presionar) que
-  muestra el detalle del curso.
-- Header con el nombre del dominio ("Universidad Privada").
-- Estilos únicamente con `StyleSheet.create` — sin estilos inline.
-- Sin `position: 'absolute'` y sin librerías de UI externas — solo Flexbox
-  y componentes nativos de React Native.
-- TypeScript con interfaces explícitas para `Course`.
+- 5 tarjetas (piden mínimo 3)
+- Cada tarjeta con imagen, nombre y programa con estilos distintos
+- Al tocar una tarjeta sale un alert con el detalle del curso (docente y
+  créditos)
+- Header con el nombre del dominio arriba
+- Todos los estilos con StyleSheet.create, nada inline
+- Sin position absolute, solo flexbox
+- Todo tipado en TypeScript
