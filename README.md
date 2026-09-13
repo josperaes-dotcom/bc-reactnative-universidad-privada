@@ -1,23 +1,40 @@
-# Entregas bc-reactnative
+# Semana 04 - Estado global con Zustand
 
-Repo de mis entregas semanales del bootcamp de React Native
-(bc-reactnative, profe Erick Granados). Uso el mismo repo todo el
-trimestre, cada semana en su rama.
+Proyecto de la semana 4 de bc-reactnative. Especificación acá:
+[bc-reactnative/bootcamp/week-04-estado_global_zustand/3-proyecto](https://github.com/ergrato-dev/bc-reactnative/blob/main/bootcamp/week-04-estado_global_zustand/3-proyecto/README.md).
 
-Dominio que me tocó: **Universidad privada** (students, programs,
-courses, enrollments). Voy adaptando cada proyecto de la semana a este
-dominio.
+La idea de esta semana era tener un store compartido entre pantallas
+(tipo carrito). Como mi dominio tiene la entidad `enrollments`, en vez de
+un "carrito" genérico hice que la segunda pestaña sea la "selección de
+inscripción": los cursos que el estudiante quiere inscribir antes de
+confirmar la matrícula.
 
-`main` solo tiene esta explicación, sin código. Cada `week-XX` la creo
-desde `main` (no desde la semana pasada) y ahí va el proyecto completo
-con su README.
+## Cómo quedó
 
-Especificación y rúbricas en el repo del profe:
-https://github.com/ergrato-dev/bc-reactnative
+- Store: `useEnrollmentStore` (`src/stores/enrollmentStore.ts`), con
+  `addItem`, `removeItem`, `clearAll` e `isCourseSelected`
+- En el detalle de un curso hay un botón que dice "Inscribirme" o "En mi
+  selección" según si ya está agregado, y lee/escribe el store
+  directamente
+- La pestaña "Inscripción" muestra todos los cursos seleccionados leyendo
+  el store (sin recibir nada por props) y tiene un botón "Limpiar todo"
+- El tab de Inscripción tiene un badge con el número de cursos
+  seleccionados, se actualiza solo en cuanto cambia el store
 
-Semanas entregadas:
-- week-01: app de tarjetas (Core Components y Flexbox)
-- week-02: lista de cursos con buscador
+## Cómo correrlo
 
-La entrega es por correo a profeerickgranados@gmail.com con el link del
-repo, antes del plazo de cada semana.
+```
+pnpm install
+pnpm start
+```
+
+## Notas técnicas
+
+- El store se creó con `create<EnrollmentStore>()`, sin usar `any` en
+  ningún lado
+- En los componentes uso selectores específicos
+  (`useEnrollmentStore((state) => state.items)`) en vez de traer todo el
+  store de una, para que no rerenderice de más
+- No implementé el `persist` middleware porque esa parte es del
+  ejercicio de clase, no del proyecto semanal — según la rúbrica del
+  producto no era requisito
